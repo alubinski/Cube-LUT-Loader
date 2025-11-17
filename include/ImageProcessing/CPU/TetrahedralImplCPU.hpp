@@ -7,11 +7,11 @@
 
 class TetrahedralImplCPU : public LUT3DPipelineCPU {
 public:
-    explicit TetrahedralImplCPU(Table3D* lut);
+	explicit TetrahedralImplCPU(Table3D* lut);
 
 private:
 	void calculatePixel(const int x, const int y, const Table3D& lut, const WorkerData& data) override;
 
-    std::vector<Eigen::Matrix<float, 4, 8>> matrices;
-    float lutScale;
+	std::vector<Eigen::Matrix<float, 4, 8>> matrices;
+	float lutScale;
 };

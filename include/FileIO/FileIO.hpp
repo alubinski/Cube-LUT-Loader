@@ -1,7 +1,7 @@
 #pragma once
 #include <FileIO/CubeLUT.hpp>
-#include <opencv2/core.hpp>
 #include <TaskDispatcher/InputParams.h>
+#include <opencv2/core.hpp>
 
 class FileIO {
 	cv::Mat3b img;
@@ -10,7 +10,7 @@ class FileIO {
 	std::string lutPath;
 	bool forceOverwrite = false;
 
-  public:
+public:
 	explicit FileIO(const InputParams& params);
 	virtual ~FileIO() = default;
 
@@ -29,6 +29,6 @@ protected:
 	cv::Mat1b alphaChannel; // Used only for RGBA input images
 
 	virtual cv::Mat readImage(const std::string& inputPath) const;
-	virtual bool writeImage(const std::string &outputPath, cv::Mat newImg) const;
+	virtual bool writeImage(const std::string& outputPath, cv::Mat newImg) const;
 	virtual bool fileExists(std::error_code& ec) const;
 };

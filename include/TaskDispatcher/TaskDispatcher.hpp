@@ -1,15 +1,11 @@
 #pragma once
 #include <FileIO/FileIO.hpp>
-#include <args.hxx>
 #include <TaskDispatcher/InputParams.h>
+#include <args.hxx>
 
-enum ExitCode  {
-	FAIL_EXIT = -1,
-	SUCCESS_EXIT
-};
+enum ExitCode { FAIL_EXIT = -1, SUCCESS_EXIT };
 
-class TaskDispatcher
-{
+class TaskDispatcher {
 	int argCount;
 	char** argv;
 

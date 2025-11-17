@@ -25,44 +25,20 @@ Matrix<float, 1, 3> getTriple(const Table3D& lut, int r, int g, int b) {
 }
 
 std::vector<Matrix<float, 4, 8>> getConstantMatrices() {
-    std::vector<Matrix<float, 4, 8>> matrices;
-    matrices.emplace_back(Matrix<float, 4, 8>{
-        {1, 0, 0, 0, 0, 0, 0, 0},
-        {-1, 0, 0, 0, 1, 0, 0, 0},
-        {0, 0, 0, 0, -1, 0, 1, 0},
-        {0, 0, 0, 0, 0, 0, -1, 1}
-    });
-    matrices.emplace_back(Matrix<float, 4, 8>{
-        {1, 0, 0, 0, 0, 0, 0, 0},
-        {-1, 0, 0, 0, 1, 0, 0, 0},
-        {0, 0, 0, 0, 0, -1, 0, 1},
-        {0, 0, 0, 0, -1, 1, 0, 0}
-    });
-    matrices.emplace_back(Matrix<float, 4, 8>{
-        {1, 0, 0, 0, 0, 0, 0, 0},
-        {0, -1, 0, 0, 0, 1, 0, 0},
-        {0, 0, 0, 0, 0, -1, 0, 1},
-        {-1, 1, 0, 0, 0, 0, 0, 0}
-    });
-    matrices.emplace_back(Matrix<float, 4, 8>{
-        {1, 0, 0, 0, 0, 0, 0, 0},
-        {0, 0, -1, 0, 0, 0, 1, 0},
-        {-1, 0, 1, 0, 0, 0, 0, 0},
-        {0, 0, 0, 0, 0, 0, -1, 1}
-    });
-    matrices.emplace_back(Matrix<float, 4, 8>{
-        {1, 0, 0, 0, 0, 0, 0, 0},
-        {0, 0, 0, -1, 0, 0, 0, 1},
-        {-1, 0, 1, 0, 0, 0, 0, 0},
-        {0, 0, -1, 1, 0, 0, 0, 0}
-    });
-    matrices.emplace_back(Matrix<float, 4, 8>{
-        {1, 0, 0, 0, 0, 0, 0, 0},
-        {0, 0, 0, -1, 0, 0, 0, 1},
-        {0, -1, 0, 1, 0, 0, 0, 0},
-        {-1, 1, 0, 0, 0, 0, 0, 0}
-    });
-    return matrices;
+	std::vector<Matrix<float, 4, 8>> matrices;
+	matrices.emplace_back(Matrix<float, 4, 8>{
+		{1, 0, 0, 0, 0, 0, 0, 0}, {-1, 0, 0, 0, 1, 0, 0, 0}, {0, 0, 0, 0, -1, 0, 1, 0}, {0, 0, 0, 0, 0, 0, -1, 1}});
+	matrices.emplace_back(Matrix<float, 4, 8>{
+		{1, 0, 0, 0, 0, 0, 0, 0}, {-1, 0, 0, 0, 1, 0, 0, 0}, {0, 0, 0, 0, 0, -1, 0, 1}, {0, 0, 0, 0, -1, 1, 0, 0}});
+	matrices.emplace_back(Matrix<float, 4, 8>{
+		{1, 0, 0, 0, 0, 0, 0, 0}, {0, -1, 0, 0, 0, 1, 0, 0}, {0, 0, 0, 0, 0, -1, 0, 1}, {-1, 1, 0, 0, 0, 0, 0, 0}});
+	matrices.emplace_back(Matrix<float, 4, 8>{
+		{1, 0, 0, 0, 0, 0, 0, 0}, {0, 0, -1, 0, 0, 0, 1, 0}, {-1, 0, 1, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, -1, 1}});
+	matrices.emplace_back(Matrix<float, 4, 8>{
+		{1, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, -1, 0, 0, 0, 1}, {-1, 0, 1, 0, 0, 0, 0, 0}, {0, 0, -1, 1, 0, 0, 0, 0}});
+	matrices.emplace_back(Matrix<float, 4, 8>{
+		{1, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, -1, 0, 0, 0, 1}, {0, -1, 0, 1, 0, 0, 0, 0}, {-1, 1, 0, 0, 0, 0, 0, 0}});
+	return matrices;
 }
 
 size_t getConstantMatrixIdx(float d_r, float d_g, float d_b) {
@@ -96,9 +72,7 @@ uchar domainScale(float value) {
 
 } // namespace
 
-TetrahedralImplCPU::TetrahedralImplCPU(Table3D* lut) : LUT3DPipelineCPU(lut) {
-    matrices = getConstantMatrices();
-}
+TetrahedralImplCPU::TetrahedralImplCPU(Table3D* lut) : LUT3DPipelineCPU(lut) { matrices = getConstantMatrices(); }
 
 void TetrahedralImplCPU::calculatePixel(const int x, const int y, const Table3D& lut, const WorkerData& data) {
 	const size_t pixelIndex = (x + y * data.width) * data.channels;
@@ -129,16 +103,10 @@ void TetrahedralImplCPU::calculatePixel(const int x, const int y, const Table3D&
 	const float d_g = getSafeDelta(g0, g1, scaled_g);
 	const float d_b = getSafeDelta(b0, b1, scaled_b);
 
-    Matrix<float, 8, 3> bBoxVal;
-    bBoxVal << 
-        getTriple(lut, r0, g0, b0),
-        getTriple(lut, r0, g1, b0),
-        getTriple(lut, r1, g0, b0),
-        getTriple(lut, r1, g1, b0),
-        getTriple(lut, r0, g0, b1),
-        getTriple(lut, r0, g1, b1),
-        getTriple(lut, r1, g0, b1),
-        getTriple(lut, r1, g1, b1);
+	Matrix<float, 8, 3> bBoxVal;
+	bBoxVal << getTriple(lut, r0, g0, b0), getTriple(lut, r0, g1, b0), getTriple(lut, r1, g0, b0),
+		getTriple(lut, r1, g1, b0), getTriple(lut, r0, g0, b1), getTriple(lut, r0, g1, b1), getTriple(lut, r1, g0, b1),
+		getTriple(lut, r1, g1, b1);
 
 	const Matrix<float, 1, 4> deltas{{1.0f, d_b, d_r, d_g}};
 	const auto& t = matrices[getConstantMatrixIdx(d_r, d_g, d_b)];

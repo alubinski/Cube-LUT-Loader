@@ -1,36 +1,26 @@
 #pragma once
-#include <gmock/gmock.h>
 #include <FileIO/CubeLUT.hpp>
-#include <string>
 #include <array>
+#include <gmock/gmock.h>
+#include <string>
 
 class CubeLUTMock : public CubeLUT {
-public:    
-    MOCK_METHOD(float, clipValue, (float, int), (override, const));
-    MOCK_METHOD(void, parseLUTTable, (std::istream& infile), (override));
-    
-    bool isDomainViolationDetected() {
-        return domainViolationDetected;
-    }
+public:
+	MOCK_METHOD(float, clipValue, (float, int), (override, const));
+	MOCK_METHOD(void, parseLUTTable, (std::istream & infile), (override));
 
-    void callBaseParseLUTTable(std::istream& infile) {
-        return CubeLUT::parseLUTTable(infile);
-    }
+	bool isDomainViolationDetected() { return domainViolationDetected; }
 
-    std::string getTitle() {
-        return title;
-    }
+	void callBaseParseLUTTable(std::istream& infile) { return CubeLUT::parseLUTTable(infile); }
 
-    std::array<float, 3> getDomainMin() {
-        return domainMin;
-    }
+	std::string getTitle() { return title; }
 
-    std::array<float, 3> getDomainMax() {
-        return domainMax;
-    }
+	std::array<float, 3> getDomainMin() { return domainMin; }
+
+	std::array<float, 3> getDomainMax() { return domainMax; }
 };
 
 class BasicCubeLUTMock : public CubeLUT {
 public:
-    MOCK_METHOD(void, loadCubeFile, (std::istream& infile), (override));
+	MOCK_METHOD(void, loadCubeFile, (std::istream & infile), (override));
 };

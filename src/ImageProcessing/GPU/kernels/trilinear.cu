@@ -1,18 +1,16 @@
-﻿#include <ImageProcessing/GPU/kernels/trilinear.cuh>
-#include <Eigen/Dense>
+﻿#include <Eigen/Dense>
 #include <ImageProcessing/GPU/Utils/CudaUtils.hpp>
+#include <ImageProcessing/GPU/kernels/trilinear.cuh>
 
-namespace GpuTrilinearDevice
-{
-	void run(dim3 threads, dim3 blocks, unsigned char *image, const char channels, float *LUT, const int LUTsize,
-			 const float opacity, const std::tuple<int, int> &imgSize)
-	{
-		applyTrilinear<<<blocks, threads>>>(image, channels, LUT, LUTsize, opacity, std::get<0>(imgSize),
-											std::get<1>(imgSize));
-		cudaErrorChk(cudaPeekAtLastError());
-		cudaErrorChk(cudaDeviceSynchronize());
-	}
+namespace GpuTrilinearDevice {
+void run(dim3 threads, dim3 blocks, unsigned char* image, const char channels, float* LUT, const int LUTsize,
+		 const float opacity, const std::tuple<int, int>& imgSize) {
+	applyTrilinear<<<blocks, threads>>>(image, channels, LUT, LUTsize, opacity, std::get<0>(imgSize),
+										std::get<1>(imgSize));
+	cudaErrorChk(cudaPeekAtLastError());
+	cudaErrorChk(cudaDeviceSynchronize());
 }
+} // namespace GpuTrilinearDevice
 
 namespace {
 __device__ float getSafeDelta(int boundingBoxA, int boundingBoxB, float floatCoordinate) {
@@ -23,18 +21,16 @@ __device__ float getSafeDelta(int boundingBoxA, int boundingBoxB, float floatCoo
 	// x_d = (x - x_0) / (x_1 - x_0)
 	return (floatCoordinate - boundingBoxA) / static_cast<float>(boundingBoxWidth);
 }
-}
+} // namespace
 
-__global__ void applyTrilinear(unsigned char *image, const char channels, const float *LUT, const int LUTsize,
-							   const float opacity, const int width, const int height)
-{
+__global__ void applyTrilinear(unsigned char* image, const char channels, const float* LUT, const int LUTsize,
+							   const float opacity, const int width, const int height) {
 	using uchar = unsigned char;
 	// Get the index of pixel in flattened image array
 	const int x = blockIdx.x * blockDim.x + threadIdx.x;
 	const int y = blockIdx.y * blockDim.y + threadIdx.y;
 
-	if (x >= width || y >= height)
-	{
+	if (x >= width || y >= height) {
 		// Check if the kernel coordinates are out of image bounds
 		return;
 	}
@@ -69,8 +65,7 @@ __global__ void applyTrilinear(unsigned char *image, const char channels, const 
 	const float delta_g = getSafeDelta(g0, g1, real_g);
 	const float delta_b = getSafeDelta(b0, b1, real_b);
 
-	auto idx = [LUTsize](int r, int g, int b)
-	{
+	auto idx = [LUTsize](int r, int g, int b) {
 		// Full formula for getting the index in a flattened 4D (2x2x2x3) RowMajor tensor:
 		// idx = LUTsize * LUTsize * LUTsize * ch + LUTsize * LUTsize * b + LUTsize * g + r;
 
@@ -86,8 +81,8 @@ __global__ void applyTrilinear(unsigned char *image, const char channels, const 
 	int ind2 = idx(r1, g0, b0);
 
 	// 1st pass - interpolate along r axis
-	// vx variables are actually RGB triplets of the LUT values (in float) - we can treat the RGB vector like a single value
-	// vertice_lut_value_vector3 = lut[r_0][g_0][b_0] * (1 - delta_r) + lut[r_1][g_0][b_0] * delta_r
+	// vx variables are actually RGB triplets of the LUT values (in float) - we can treat the RGB vector like a single
+	// value vertice_lut_value_vector3 = lut[r_0][g_0][b_0] * (1 - delta_r) + lut[r_1][g_0][b_0] * delta_r
 	using namespace Eigen;
 	Vector3f v1 = Vector3f(LUT[ind1], LUT[ind1 + chIncr], LUT[ind1 + 2 * chIncr]) * (1 - delta_r) +
 				  Vector3f(LUT[ind2], LUT[ind2 + chIncr], LUT[ind2 + 2 * chIncr]) * delta_r;

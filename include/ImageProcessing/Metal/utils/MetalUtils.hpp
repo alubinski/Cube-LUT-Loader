@@ -5,4 +5,4 @@
 namespace util::metal {
 [[nodiscard]] bool isMetalDeviceAvailable();
 [[nodiscard]] std::string getReadableMetalDeviceInfo();
-}
+} // namespace util::metal

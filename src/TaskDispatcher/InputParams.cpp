@@ -10,62 +10,32 @@ InputParams::InputParams(ProcessingMode processMode, unsigned int threadsNum, In
 	effectIntensity = intensity / 100.0f;
 }
 
-ProcessingMode InputParams::getProcessingMode() const {
-	return processingMode;
-}
+ProcessingMode InputParams::getProcessingMode() const { return processingMode; }
 
-bool InputParams::getForceOverwrite() const {
-	return forceOverwrite;
-}
+bool InputParams::getForceOverwrite() const { return forceOverwrite; }
 
-void InputParams::setForceOverwrite(bool value) {
-	forceOverwrite = value;
-}
+void InputParams::setForceOverwrite(bool value) { forceOverwrite = value; }
 
-std::string InputParams::getInputImgPath() const {
-	return inputImgPath;
-}
+std::string InputParams::getInputImgPath() const { return inputImgPath; }
 
-void InputParams::setInputImgPath(const std::string& inputPath) {
-	inputImgPath = inputPath;
-}
+void InputParams::setInputImgPath(const std::string& inputPath) { inputImgPath = inputPath; }
 
-std::string InputParams::getOutputImgPath() const {
-	return outputImgPath;
-}
+std::string InputParams::getOutputImgPath() const { return outputImgPath; }
 
-std::string InputParams::getInputLutPath() const {
-	return inputLutPath;
-}
+std::string InputParams::getInputLutPath() const { return inputLutPath; }
 
-void InputParams::setInputLutPath(const std::string& lutPath) {
-	inputLutPath = lutPath;
-}
+void InputParams::setInputLutPath(const std::string& lutPath) { inputLutPath = lutPath; }
 
-float InputParams::getEffectIntensity() const {
-	return effectIntensity;
-}
+float InputParams::getEffectIntensity() const { return effectIntensity; }
 
-unsigned int InputParams::getThreads() const {
-	return threads;
-}
+unsigned int InputParams::getThreads() const { return threads; }
 
-InterpolationMethod InputParams::getInterpolationMethod() const {
-	return interpolationMethod;
-}
+InterpolationMethod InputParams::getInterpolationMethod() const { return interpolationMethod; }
 
-int InputParams::getOutputImageWidth() const {
-	return outputImageWidth;
-}
+int InputParams::getOutputImageWidth() const { return outputImageWidth; }
 
-void InputParams::setOutputImageWidth(int width) {
-	outputImageWidth = width;
-}
+void InputParams::setOutputImageWidth(int width) { outputImageWidth = width; }
 
-int InputParams::getOutputImageHeight() const {
-	return outputImageHeight;
-}
+int InputParams::getOutputImageHeight() const { return outputImageHeight; }
 
-void InputParams::setOutputImageHeight(int height) {
-	outputImageHeight = height;
-}
+void InputParams::setOutputImageHeight(int height) { outputImageHeight = height; }

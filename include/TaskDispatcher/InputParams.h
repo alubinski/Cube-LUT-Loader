@@ -1,18 +1,10 @@
 #pragma once
-#include <string>
 #include <fmt/format.h>
+#include <string>
 
-enum class InterpolationMethod {
-	Trilinear,
-	Tetrahedral,
-	NearestValue
-};
+enum class InterpolationMethod { Trilinear, Tetrahedral, NearestValue };
 
-enum class ProcessingMode {
-	CPU,
-	GPU,
-	METAL
-};
+enum class ProcessingMode { CPU, GPU, METAL };
 
 class InputParams {
 private:
@@ -21,25 +13,17 @@ private:
 	std::string inputImgPath;
 	std::string outputImgPath;
 	std::string inputLutPath;
-	float effectIntensity{ 1.0f };
-	unsigned int threads{ 1 };
+	float effectIntensity{1.0f};
+	unsigned int threads{1};
 	InterpolationMethod interpolationMethod{};
 	int outputImageWidth{};
 	int outputImageHeight{};
 
 public:
 	InputParams() = default;
-	InputParams(
-		ProcessingMode processMode,
-		unsigned int threadsNum,
-		InterpolationMethod interpolation,
-		const std::string& inputPath,
-		const std::string& outputPath,
-		bool force,
-		const std::string& lut,
-		float intensity,
-		int width,
-		int height);
+	InputParams(ProcessingMode processMode, unsigned int threadsNum, InterpolationMethod interpolation,
+				const std::string& inputPath, const std::string& outputPath, bool force, const std::string& lut,
+				float intensity, int width, int height);
 
 	ProcessingMode getProcessingMode() const;
 	bool getForceOverwrite() const;

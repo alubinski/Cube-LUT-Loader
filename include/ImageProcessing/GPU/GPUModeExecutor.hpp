@@ -1,11 +1,10 @@
 #pragma once
 #include <FileIO/FileIO.hpp>
-#include <opencv2/core.hpp>
-#include <ImageProcessing/ImageProcessExecutor.hpp>
 #include <ImageProcessing/GPU/Utils/CudaCalls.hpp>
+#include <ImageProcessing/ImageProcessExecutor.hpp>
+#include <opencv2/core.hpp>
 
-class GPUModeExecutor : public ImageProcessExecutor
-{
+class GPUModeExecutor : public ImageProcessExecutor {
 	static constexpr int threadsPerBlock{16};
 
 public:

@@ -1,10 +1,10 @@
 #include <FileIO/FileIO.hpp>
+#include <filesystem>
+#include <fmt/format.h>
 #include <fstream>
 #include <iostream>
-#include <filesystem>
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
-#include <fmt/format.h>
 
 FileIO::FileIO(const InputParams& params)
 	: inputPath(params.getInputImgPath()), outputPath(params.getOutputImgPath()), lutPath(params.getInputLutPath()),
@@ -12,19 +12,19 @@ FileIO::FileIO(const InputParams& params)
 
 namespace {
 uint cvDepthToInt(int depthCode) {
-	switch(depthCode) {
-		case CV_8U:
-		case CV_8S:
-			return 8;
-		case CV_16U:
-		case CV_16S:
-		case CV_16F:
-			return 16;
-		case CV_32S:
-		case CV_32F:
-			return 32;
-		case CV_64F:
-			return 64;
+	switch (depthCode) {
+	case CV_8U:
+	case CV_8S:
+		return 8;
+	case CV_16U:
+	case CV_16S:
+	case CV_16F:
+		return 16;
+	case CV_32S:
+	case CV_32F:
+		return 32;
+	case CV_64F:
+		return 64;
 	}
 	return 0;
 }
@@ -34,7 +34,7 @@ cv::Mat normalizeImage(cv::Mat img) {
 	cv::normalize(img, convertedMat, 0, 255, cv::NORM_MINMAX, CV_8U);
 	return convertedMat;
 }
-}
+} // namespace
 
 bool FileIO::loadImg() {
 	std::cout << "[INFO] Importing image...\n";
@@ -45,7 +45,8 @@ bool FileIO::loadImg() {
 	}
 
 	if (const auto depth = sourceImg.depth(); depth != CV_8U) {
-		std::cout << fmt::format("[WARN] Unsupported bit depth ({}) - output image will be converted to 8\n", cvDepthToInt(depth));
+		std::cout << fmt::format("[WARN] Unsupported bit depth ({}) - output image will be converted to 8\n",
+								 cvDepthToInt(depth));
 		sourceImg = normalizeImage(sourceImg);
 	}
 
@@ -64,25 +65,17 @@ bool FileIO::loadImg() {
 	return true;
 }
 
-void FileIO::setImg(cv::Mat newImage) {
-	img = newImage;
-}
+void FileIO::setImg(cv::Mat newImage) { img = newImage; }
 
-cv::Mat FileIO::readImage(const std::string& inputPath) const {
-	return cv::imread(inputPath, cv::IMREAD_UNCHANGED);
-}
+cv::Mat FileIO::readImage(const std::string& inputPath) const { return cv::imread(inputPath, cv::IMREAD_UNCHANGED); }
 
-bool FileIO::writeImage(const std::string& outputPath, cv::Mat newImg) const {
-	return cv::imwrite(outputPath, newImg);
-}
+bool FileIO::writeImage(const std::string& outputPath, cv::Mat newImg) const { return cv::imwrite(outputPath, newImg); }
 
-bool FileIO::loadLut()
-{
+bool FileIO::loadLut() {
 	bool success = true;
 	std::cout << "[INFO] Importing LUT...\n";
 	std::ifstream infile(lutPath);
-	if (!infile.good())
-	{
+	if (!infile.good()) {
 		std::cerr << fmt::format("[ERROR] Could not open input LUT file: {}\n", lutPath);
 		return false;
 	}
@@ -97,23 +90,13 @@ bool FileIO::loadLut()
 	return success;
 }
 
-cv::Mat3b& FileIO::getImg()
-{
-	return img;
-}
+cv::Mat3b& FileIO::getImg() { return img; }
 
-cv::Mat1b& FileIO::getAlpha() {
-	return alphaChannel;
-}
+cv::Mat1b& FileIO::getAlpha() { return alphaChannel; }
 
-const CubeLUT& FileIO::getCube() const
-{
-	return *cube;
-}
+const CubeLUT& FileIO::getCube() const { return *cube; }
 
-bool FileIO::fileExists(std::error_code& ec) const {
-	return std::filesystem::exists(outputPath, ec);
-}
+bool FileIO::fileExists(std::error_code& ec) const { return std::filesystem::exists(outputPath, ec); }
 
 bool FileIO::saveImg(cv::Mat newImg) const {
 	std::cout << fmt::format("[INFO] Saving image to: {}\n", outputPath);

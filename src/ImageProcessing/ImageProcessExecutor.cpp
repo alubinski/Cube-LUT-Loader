@@ -12,7 +12,8 @@ cv::Mat ImageProcessExecutor::execute(float intensity, cv::Size dstImageSize, In
 	return process(intensity, method);
 }
 
-void ImageProcessExecutor::resizeImage(cv::Mat3b& inputImg, cv::Size size, cv::Mat1b& inputAlpha, int interpolationMode) {
+void ImageProcessExecutor::resizeImage(cv::Mat3b& inputImg, cv::Size size, cv::Mat1b& inputAlpha,
+									   int interpolationMode) {
 	const auto [width, height] = size;
 	if (!width && !height) {
 		return;

@@ -1,28 +1,24 @@
 #include <ImageProcessing/GPU/kernels/nearestValue.cuh>
 
-namespace GpuNearestValDevice
-{
-	void run(dim3 threads, dim3 blocks, unsigned char *image, const char channels, float *LUT, const char LUTsize,
-			 const float opacity, const std::tuple<int, int> &imgSize)
-	{
-		applyNearestKernel<<<blocks, threads>>>(image, channels, LUT, LUTsize, opacity, std::get<0>(imgSize),
-												std::get<1>(imgSize));
-		cudaErrorChk(cudaPeekAtLastError());
-		cudaErrorChk(cudaDeviceSynchronize());
-	}
+namespace GpuNearestValDevice {
+void run(dim3 threads, dim3 blocks, unsigned char* image, const char channels, float* LUT, const char LUTsize,
+		 const float opacity, const std::tuple<int, int>& imgSize) {
+	applyNearestKernel<<<blocks, threads>>>(image, channels, LUT, LUTsize, opacity, std::get<0>(imgSize),
+											std::get<1>(imgSize));
+	cudaErrorChk(cudaPeekAtLastError());
+	cudaErrorChk(cudaDeviceSynchronize());
 }
+} // namespace GpuNearestValDevice
 
-__global__ void applyNearestKernel(unsigned char *image, char channels, const float *LUT, char LUTsize, float opacity,
-								   const int width, const int height)
-{
+__global__ void applyNearestKernel(unsigned char* image, char channels, const float* LUT, char LUTsize, float opacity,
+								   const int width, const int height) {
 	using uchar = unsigned char;
 	using uint = unsigned int;
 	// Get the index of pixel in flattened image array
 	const int x = blockIdx.x * blockDim.x + threadIdx.x;
 	const int y = blockIdx.y * blockDim.y + threadIdx.y;
 
-	if (x >= width || y >= height)
-	{
+	if (x >= width || y >= height) {
 		// Check if the kernel coordinates are out of image bounds
 		return;
 	}

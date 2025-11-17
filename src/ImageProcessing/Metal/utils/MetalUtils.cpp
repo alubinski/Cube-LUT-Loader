@@ -27,12 +27,12 @@ namespace {
 } // namespace
 
 namespace util::metal {
-[[nodiscard]] bool isMetalDeviceAvailable() { 
-    const bool metalDeviceAvailable = MTL::CreateSystemDefaultDevice() != nullptr;
-    if (!metalDeviceAvailable) {
-        std::cerr << "[ERROR] No Metal devices available\n";
-    }
-    return metalDeviceAvailable;
+[[nodiscard]] bool isMetalDeviceAvailable() {
+	const bool metalDeviceAvailable = MTL::CreateSystemDefaultDevice() != nullptr;
+	if (!metalDeviceAvailable) {
+		std::cerr << "[ERROR] No Metal devices available\n";
+	}
+	return metalDeviceAvailable;
 }
 
 [[nodiscard]] std::string getReadableMetalDeviceInfo() {

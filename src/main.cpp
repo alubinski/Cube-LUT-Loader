@@ -11,8 +11,7 @@
 
 #include <TaskDispatcher/TaskDispatcher.hpp>
 
-int main(int argc, char* argv[])
-{
+int main(int argc, char* argv[]) {
 	TaskDispatcher programEntry(argc, argv);
 	return programEntry.start();
 }

@@ -7,8 +7,7 @@
 
 GPUModeExecutor::GPUModeExecutor(FileIO& fileIfc) : ImageProcessExecutor(fileIfc) {}
 
-cv::Mat GPUModeExecutor::process(float intensity, InterpolationMethod method)
-{
+cv::Mat GPUModeExecutor::process(float intensity, InterpolationMethod method) {
 	std::cout << "[INFO] Processing the image...\n";
 	if (fileInterface.getCube().getType() != LUTType::LUT3D) {
 		throw std::runtime_error("GPU-accelerated 1D LUTs are not implemented yet");
@@ -26,10 +25,8 @@ cv::Mat GPUModeExecutor::process(float intensity, InterpolationMethod method)
 	return newImg;
 }
 
-GPUModeExecutor::~GPUModeExecutor()
-{
-	if (newImg.data)
-	{
+GPUModeExecutor::~GPUModeExecutor() {
+	if (newImg.data) {
 		CudaUtils::freeUnifiedPtr<unsigned char>(newImg.data, calls);
 	}
 }

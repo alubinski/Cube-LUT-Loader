@@ -3,20 +3,15 @@
 #include <Eigen/Dense>
 #include <string>
 #include <unsupported/Eigen/CXX11/Tensor>
-#include <vector>
 #include <variant>
+#include <vector>
 
-enum class LUTType {
-	LUT1D,
-	LUT3D,
-	UNKNOWN
-};
+enum class LUTType { LUT1D, LUT3D, UNKNOWN };
 
-using Table1D  = Eigen::Tensor<float, 2>;
-using Table3D  = Eigen::Tensor<float, 4>;
+using Table1D = Eigen::Tensor<float, 2>;
+using Table3D = Eigen::Tensor<float, 4>;
 
-class CubeLUT
-{
+class CubeLUT {
 public:
 	using TableRow = Eigen::Vector3f;
 
@@ -30,9 +25,7 @@ private:
 	std::variant<Table1D, Table3D> table;
 
 	LUTType type = LUTType::UNKNOWN;
-	bool hasType() {
-		return type != LUTType::UNKNOWN;
-	}
+	bool hasType() { return type != LUTType::UNKNOWN; }
 
 	std::string readLine(std::istream& infile);
 	void parseTableRow3D(const std::string& lineOfText, const int r, const int g, const int b);

@@ -75,23 +75,21 @@ TEST_P(ReferenceDistance, SLOW_referenceComparison) {
 	}
 }
 
-INSTANTIATE_TEST_SUITE_P(
-	InterpolationRegressionTest,
-	ReferenceDistance,
-	::testing::Values(
-		ReferenceTestParams{"resources/cmp_tri.png", InterpolationMethod::Trilinear, 217'500.0, 0.21, true},
-		ReferenceTestParams{"resources/cmp_tet.png", InterpolationMethod::Tetrahedral, 181'500.0, 0.18, true}
-	),
-	[](const testing::TestParamInfo<ReferenceTestParams>& info) {
-		switch (info.param.type) {
-			case InterpolationMethod::Trilinear:
-				return "Trilinear";
-				break;
-			case InterpolationMethod::Tetrahedral:
-				return "Tetrahedral";
-				break;
-			default:
-				return "Other";
-		}
-	}
-);
+INSTANTIATE_TEST_SUITE_P(InterpolationRegressionTest, ReferenceDistance,
+						 ::testing::Values(ReferenceTestParams{"resources/cmp_tri.png", InterpolationMethod::Trilinear,
+															   217'500.0, 0.21, true},
+										   ReferenceTestParams{"resources/cmp_tet.png",
+															   InterpolationMethod::Tetrahedral, 181'500.0, 0.18,
+															   true}),
+						 [](const testing::TestParamInfo<ReferenceTestParams>& info) {
+							 switch (info.param.type) {
+							 case InterpolationMethod::Trilinear:
+								 return "Trilinear";
+								 break;
+							 case InterpolationMethod::Tetrahedral:
+								 return "Tetrahedral";
+								 break;
+							 default:
+								 return "Other";
+							 }
+						 });

@@ -70,11 +70,13 @@ cv::Mat Simple1DImplCPU::execute(cv::Mat img, const float opacity, const uint th
 	const WorkerData commonData{image, newImage, tmp.cols, tmp.rows, img.channels(), 0, opacity, nValues};
 	int x{0};
 	for (size_t tNum{0}; tNum < threadPool - 1; x += threadWidth, ++tNum) {
-		threads.emplace_back([this, x, &commonData, threadWidth]() { calculateArea(x, *lut1d, commonData, threadWidth); });
+		threads.emplace_back(
+			[this, x, &commonData, threadWidth]() { calculateArea(x, *lut1d, commonData, threadWidth); });
 	}
 	// Launch the last thread with a slightly larger width
 	const int remainderWidth = threadWidth + remainder;
-	threads.emplace_back([this, x, &commonData, remainderWidth]() { calculateArea(x, *lut1d, commonData, remainderWidth); });
+	threads.emplace_back(
+		[this, x, &commonData, remainderWidth]() { calculateArea(x, *lut1d, commonData, remainderWidth); });
 	for (auto& thread : threads) {
 		thread.join();
 	}
